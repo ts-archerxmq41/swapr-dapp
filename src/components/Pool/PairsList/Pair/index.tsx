@@ -6,14 +6,12 @@ import DoubleCurrencyLogo from '../../../DoubleLogo'
 import { DarkCard } from '../../../Card'
 import styled from 'styled-components'
 import ApyBadge from '../../ApyBadge'
+import { ethers } from 'ethers'
 
 const SizedCard = styled(DarkCard)`
-  width: 208px;
-  height: 155px;
-  ::before {
-    background: linear-gradient(153.77deg, rgba(55, 82, 233, 0.35) -144.38%, rgba(55, 82, 233, 0) 65.22%),
-      linear-gradient(0deg, #171621, #171621);
-  }
+  width: 210px;
+  height: 108px;
+  padding: 12px 16px;
   ${props => props.theme.mediaWidth.upToMedium`
     width: 100%;
   `}
@@ -22,34 +20,36 @@ const SizedCard = styled(DarkCard)`
 interface PairProps {
   token0?: Token
   token1?: Token
-  usdRewards: CurrencyAmount
   apy: Percent
+  usdLiquidity: CurrencyAmount
 }
 
-export default function Pair({ token0, token1, usdRewards, apy, ...rest }: PairProps) {
+export default function Pair({ token0, token1, usdLiquidity, apy, ...rest }: PairProps) {
   return (
     <SizedCard selectable {...rest}>
-      <Flex justifyContent="center" alignItems="center" flexDirection="column" width="100%" height="100%">
-        <Box mb="6px">
-          <DoubleCurrencyLogo currency0={token0} currency1={token1} size={28} />
-        </Box>
-        <Box>
-          <TYPE.body color="white" lineHeight="19.5px" fontWeight="600" fontSize="16px">
-            {token0?.symbol}/{token1?.symbol}
-          </TYPE.body>
-        </Box>
-        {apy.greaterThan('0') && (
-          <Box mt="8px">
-            <ApyBadge apy={apy} />
+      <Flex flexDirection="column" justifyContent="space-between" height="100%">
+        <Flex justifyContent="space-between" width="100%">
+          <Box>
+            <DoubleCurrencyLogo currency0={token0} currency1={token1} size={36} />
           </Box>
-        )}
-        {usdRewards.greaterThan('0') && (
-          <Box mt="4px">
-            <TYPE.subHeader fontSize="9px" color="text3" lineHeight="14px" letterSpacing="2%" fontWeight="600">
-              ${usdRewards.toFixed(2)} REWARDS
+          {apy.greaterThan('0') && (
+            <Box>
+              <ApyBadge apy={apy} />
+            </Box>
+          )}
+        </Flex>
+        <Flex flexDirection="column">
+          <Box>
+            <TYPE.subHeader fontSize="9px" color="text4" lineHeight="14px" letterSpacing="2%" fontWeight="600">
+              ${ethers.utils.commify(usdLiquidity.toSignificant(2))} LIQUIDITY
             </TYPE.subHeader>
           </Box>
-        )}
+          <Box>
+            <TYPE.body color="white" lineHeight="20px" fontWeight="700" fontSize="16px">
+              {token0?.symbol}/{token1?.symbol}
+            </TYPE.body>
+          </Box>
+        </Flex>
       </Flex>
     </SizedCard>
   )
