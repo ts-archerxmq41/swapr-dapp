@@ -1,9 +1,9 @@
 import { ChainId } from '@swapr/sdk'
 import {
   NetworksList,
-  NetworkOptionProps,
   NetworkOptionsPreset,
-  networkOptionsPreset
+  networkOptionsPreset,
+  NetworkOptions
 } from '../../components/NetworkSwitcher'
 import { NETWORK_DETAIL } from '../../constants'
 
@@ -15,7 +15,7 @@ export enum BridgeStep {
 }
 
 export const getNetworkInfo = (chainId: ChainId) => {
-  const net = networkOptionsPreset.find(net => {
+  const network = networkOptionsPreset.find(net => {
     return net.chainId === chainId
   })
   return {
@@ -29,15 +29,15 @@ export const getNetworkInfo = (chainId: ChainId) => {
       symbol: NETWORK_DETAIL[chainId].nativeCurrency.symbol,
       decimals: NETWORK_DETAIL[chainId].nativeCurrency.decimals
     },
-    logoSrc: net?.logoSrc,
-    tag: net?.tag
+    logoSrc: network?.logoSrc,
+    tag: network?.tag
   }
 }
 
 export const getNetworkById = (chainId: ChainId, networkList: NetworksList[]) => {
   for (const { networks } of networkList) {
     for (const config of networks) {
-      if (config.chainId === chainId) return config
+      if (config.preset.chainId === chainId) return config
     }
   }
   return undefined
@@ -55,21 +55,19 @@ export const createNetworkOptionsList = ({
   selectedNetChainId,
   setChainId,
   activeChainId,
-  options
+  preset
 }: {
   selectedNetChainId: ChainId
   setChainId: (chainId: ChainId) => void
   activeChainId: ChainId | undefined
-  options: NetworkOptionsPreset
-}): NetworkOptionProps => {
-  const { chainId: optionChainId, logoSrc, name } = options
+  preset: NetworkOptionsPreset
+}): NetworkOptions => {
+  const { chainId } = preset
   return {
-    chainId: optionChainId,
-    header: name,
-    logoSrc: logoSrc,
+    preset: preset,
     active: selectedNetChainId === activeChainId,
-    disabled: isNetDisabled(optionChainId, selectedNetChainId),
-    onClick: () => setChainId(optionChainId)
+    disabled: isNetDisabled(chainId, selectedNetChainId),
+    onClick: () => setChainId(chainId)
   }
 }
 
@@ -82,10 +80,16 @@ export const createEnhancedNetsArray = ({
   setChainId: (chainId: ChainId) => void
   activeChainId: ChainId | undefined
 }): NetworksList[] => {
+  // const changed = networkOptionsPreset.map(item => {
+  //   if (item.tag === 'coming soon') {
+  //     return { ...item, tag: '' }
+  //   }
+  //   return item
+  // })
   return networkOptionsPreset.reduce<NetworksList[]>((taggedArray, currentNet) => {
     const tag = currentNet.tag ? currentNet.tag : ''
-    const options: NetworkOptionsPreset = currentNet
-    const enhancedNet = createNetworkOptionsList({ selectedNetChainId, setChainId, activeChainId, options })
+    const preset: NetworkOptionsPreset = currentNet
+    const enhancedNet = createNetworkOptionsList({ selectedNetChainId, setChainId, activeChainId, preset })
 
     // check if tag exist and if not create array
     const tagArrIndex = taggedArray.findIndex(existingTagArr => existingTagArr.tag === tag)
