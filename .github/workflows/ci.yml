@@ -129,7 +129,7 @@ jobs:
         run: tar --create --use-compress-program='zstd -T0' --file=/tmp/workspace.tar.zst .
 
       - name: Upload workspace artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: workspace
           path: /tmp/workspace.tar.zst
@@ -225,7 +225,7 @@ jobs:
         run: tar --create --use-compress-program='zstd -T0' --file=/tmp/build.tar.zst build
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: build
           path: /tmp/build.tar.zst
@@ -300,7 +300,7 @@ jobs:
           CYPRESS_RESOURCES_WAIT: true
 
       - name: Save code coverage results
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.containers }}
           path: |
@@ -374,7 +374,7 @@ jobs:
         continue-on-error: true
 
       - name: Save code coverage results
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.containers }}
           path: |
@@ -433,7 +433,7 @@ jobs:
         run: yarn run report:generate
 
       - name: Save code coverage results
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: test-report
           path: |
