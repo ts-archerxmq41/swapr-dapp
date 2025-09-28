@@ -31,7 +31,7 @@ jobs:
 
     steps:
       - name: ⬇️ ・Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
         with:
           fetch-depth: '50'
 
@@ -103,7 +103,7 @@ jobs:
     runs-on: ubuntu-20.04
     steps:
       - name: ⬇️ ・Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
         with:
           fetch-depth: '50'
 
@@ -249,7 +249,7 @@ jobs:
           chrome-version: stable
 
       - name: ⬇️ ・Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
         with:
           fetch-depth: '50'
 
@@ -317,7 +317,7 @@ jobs:
         containers: [Container01, Container02, Container03, Container04]
     steps:
       - name: ⬇️ ・Checkout repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
         with:
           fetch-depth: '50'
 
